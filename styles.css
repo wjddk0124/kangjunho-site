@@ -2225,6 +2225,11 @@ a {
     line-height: 42px;
   }
 
+  .hero-copy .display-3 {
+    font-size: 15px;
+    line-height: 21px;
+  }
+
   .headline-1,
   .h2 {
     font-size: 28px;
@@ -2465,8 +2470,22 @@ a {
   }
 
   .intro-title-gradient {
-    font-size: 42px;
-    line-height: 56px;
+    font-size: 29px;
+    line-height: 39px;
+  }
+
+  .intro-letter-quote {
+    white-space: nowrap;
+    font-size: 28px;
+    line-height: 38px;
+  }
+
+  .intro-letter-quote br {
+    display: none;
+  }
+
+  .intro-signature {
+    width: min(220px, 62%);
   }
 
   .intro-letter h3 {

@@ -533,11 +533,45 @@ document.querySelectorAll("[data-candidate-video-play]").forEach((button) => {
       return;
     }
 
+    document.querySelectorAll("[data-candidate-video]").forEach((otherVideo) => {
+      if (otherVideo !== video) {
+        otherVideo.pause();
+        otherVideo.closest(".candidate-video-card")?.classList.remove("is-playing");
+      }
+    });
+
     video.controls = true;
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "");
+
+    if (video.readyState === 0) {
+      video.load();
+    }
+
     card.classList.add("is-playing");
     video.play().catch(() => {
+      video.controls = true;
       card.classList.remove("is-playing");
     });
+  });
+});
+
+document.querySelectorAll("[data-candidate-video]").forEach((video) => {
+  video.addEventListener("play", () => {
+    video.closest(".candidate-video-card")?.classList.add("is-playing");
+  });
+
+  video.addEventListener("pause", () => {
+    if (!video.ended) {
+      return;
+    }
+
+    video.closest(".candidate-video-card")?.classList.remove("is-playing");
+  });
+
+  video.addEventListener("ended", () => {
+    video.controls = false;
+    video.closest(".candidate-video-card")?.classList.remove("is-playing");
   });
 });
 
