@@ -540,13 +540,6 @@ document.querySelectorAll("[data-candidate-video-play]").forEach((button) => {
       }
     });
 
-    const playableSource = video.dataset.videoSrc;
-
-    if (playableSource && video.getAttribute("src") !== playableSource) {
-      video.setAttribute("src", playableSource);
-      video.load();
-    }
-
     video.controls = true;
     video.setAttribute("playsinline", "");
     video.setAttribute("webkit-playsinline", "");
@@ -738,25 +731,43 @@ lightbox?.addEventListener("click", (event) => {
 const mainVideo = document.querySelector("[data-main-video]");
 
 if (mainVideo) {
-  const playMainVideo = () => {
+  let isMainVideoVisible = false;
+
+  const prepareMainVideo = () => {
     mainVideo.muted = true;
     mainVideo.defaultMuted = true;
+    mainVideo.loop = true;
+    mainVideo.playsInline = true;
     mainVideo.setAttribute("muted", "");
+    mainVideo.setAttribute("loop", "");
     mainVideo.setAttribute("playsinline", "");
     mainVideo.setAttribute("webkit-playsinline", "");
+  };
+
+  const playMainVideo = () => {
+    prepareMainVideo();
     mainVideo.play().catch(() => {});
   };
 
-  playMainVideo();
+  prepareMainVideo();
+
+  mainVideo.addEventListener("canplay", () => {
+    if (isMainVideoVisible) {
+      playMainVideo();
+    }
+  });
 
   const mainVideoObserver = new IntersectionObserver(
     ([entry]) => {
-      if (entry.isIntersecting) {
+      isMainVideoVisible = entry.isIntersecting;
+
+      if (isMainVideoVisible) {
         playMainVideo();
-        mainVideoObserver.unobserve(mainVideo);
+      } else {
+        mainVideo.pause();
       }
     },
-    { threshold: 0.15 }
+    { threshold: 0.2 }
   );
 
   mainVideoObserver.observe(mainVideo);
