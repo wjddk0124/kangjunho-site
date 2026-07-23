@@ -80,6 +80,18 @@
   --blue-03: #99c2ff;
   --blue-02: #cce0ff;
   --blue-01: #e9f2ff;
+  --bluegray-10: #091c3b;
+  --bluegray-09: #142c4f;
+  --bluegray-08: #28436d;
+  --bluegray-07: #3a598a;
+  --bluegray-06: #4f70a4;
+  --bluegray-05: #6689bf;
+  --bluegray-04: #88a6d6;
+  --bluegray-03: #b0c8ec;
+  --bluegray-02: #c0d5f4;
+  --bluegray-01: #d9e5f7;
+  --gold: #b4a28d;
+  --font-ohneuleun: "ohneuleun", sans-serif;
   --black-rgb: 0, 0, 0;
   --white-rgb: 255, 255, 255;
   --gray-10-rgb: 23, 23, 23;
@@ -121,6 +133,12 @@ body {
 
 body.is-lightbox-open {
   overflow: hidden;
+}
+
+.font-ohneuleun {
+  font-family: var(--font-ohneuleun);
+  font-style: normal;
+  font-weight: 300;
 }
 
 a {
@@ -314,7 +332,7 @@ a {
   align-items: center;
   gap: 32px;
   height: 100%;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 700;
 }
 
@@ -393,8 +411,9 @@ a {
 
 .hero {
   position: relative;
-  height: 70vh;
-  height: 70svh;
+  width: 100%;
+  height: calc(100vh - var(--header-height));
+  height: calc(100svh - var(--header-height));
   margin-top: var(--header-height);
 
   background: url("./assets/images/hero-image.png") center center / cover no-repeat;
@@ -418,12 +437,17 @@ a {
 
 .gradient-text {
   display: inline-block;
-  background: linear-gradient(90deg, var(--blue-10) 0%, var(--blue-07) 100%);
+  background: linear-gradient(90deg, #b5936b 0%, #ffffff 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
-  margin-top:20px;
+  margin-top: 20px;
+  font-family: var(--font-ohneuleun);
+  font-size: 60px;
+  line-height: 1.25;
+  font-style: normal;
+  font-weight: 500;
 }
 
 
@@ -515,6 +539,11 @@ a {
   text-align: center;
 }
 
+.message-main-statement {
+  color: var(--blue-08);
+  font-family: "MaruBuri", serif;
+}
+
 
 .candidate-image {
   position: relative;
@@ -527,6 +556,13 @@ a {
 }
 
 .candidate-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.main-video-frame video {
   display: block;
   width: 100%;
   height: 100%;
@@ -548,8 +584,9 @@ a {
 
 .pledge-section {
   padding: 100px 0 100px;
-  background: var(--navy);
+  background: var(--bluegray-10);
   color: var(--white);
+  overflow-x: hidden;
 }
 
 .section-title {
@@ -670,13 +707,8 @@ a {
 }
 
 .pledge-card:hover {
-  z-index: 3;
-  transform: translateY(-14px);
-  border-color: rgba(var(--blue-03-rgb), 0.95);
-  box-shadow:
-    0 0 0 2px rgba(var(--blue-03-rgb), 0.45),
-    0 0 24px rgba(var(--blue-03-rgb), 0.45),
-    0 20px 45px rgba(var(--blue-10-rgb), 0.22);
+  transform: translateY(-8px);
+  box-shadow: none;
 }
 
 .pledge-media {
@@ -691,11 +723,6 @@ a {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.36s ease, opacity 0.28s ease;
-}
-
-.pledge-card:hover .pledge-media img {
-  transform: scale(1.05);
 }
 
 .pledge-card span {
@@ -731,19 +758,28 @@ a {
   }
 
   .pledge-rows {
+    width: 100vw;
+    max-width: none;
+    min-width: 0;
+    margin-left: calc(50% - 50vw);
     gap: 60px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 10px 0 0 max(64px, calc((100vw - 1276px) / 2));
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
   }
 
   .pledge-row {
-    grid-template-columns: minmax(0, 304px) minmax(0, 952px);
+    grid-template-columns: 304px 952px;
     gap: 20px;
+    width: 1276px;
   }
 
-  .pledge-row-heading,
-  .pledge-card {
-    width: 100%;
+  .pledge-row-heading {
+    width: 304px;
+    height: 304px;
     min-height: 0;
-    aspect-ratio: 304 / 348;
     border-radius: 10px;
   }
 
@@ -753,21 +789,21 @@ a {
   }
 
   .pledge-row:nth-child(1) .pledge-row-heading {
-    background: var(--blue-03);
+    background: var(--bluegray-08);
   }
 
   .pledge-row:nth-child(2) .pledge-row-heading {
-    background: var(--blue-05);
+    background: var(--bluegray-07);
   }
 
   .pledge-row:nth-child(3) .pledge-row-heading {
-    background: var(--blue-07);
+    background: var(--bluegray-05);
   }
 
   .pledge-row-title {
     color: var(--white);
-    font-size: clamp(18px, 1.67vw, 24px);
-    line-height: 1.6;
+    font-size: 28px;
+    line-height: 40px;
   }
 
   .pledge-grid {
@@ -776,6 +812,10 @@ a {
   }
 
   .pledge-card {
+    width: 304px;
+    height: 304px;
+    min-height: 0;
+    border-radius: 10px;
     background: var(--black);
     color: var(--white);
   }
@@ -798,6 +838,10 @@ a {
     display: block;
     width: 100%;
     height: 100%;
+  }
+
+  .pledge-rows::-webkit-scrollbar {
+    display: none;
   }
 
   .pledge-card > span {
@@ -1095,7 +1139,7 @@ a {
 
 .proof-section {
   padding: 100px 0 100px;
-  background: var(--light-blue);
+  background: var(--bluegray-01);
   text-align: center;
   overflow: hidden;
 }
@@ -1111,7 +1155,7 @@ a {
 .proof-track {
   display: flex;
   width: max-content;
-  animation: proof-roll 38s linear infinite;
+  animation: proof-roll 52s linear infinite;
   will-change: transform;
 }
 
@@ -1129,37 +1173,25 @@ a {
   position: relative;
   display: block;
   flex: 0 0 auto;
-  width: 250px;
-  min-height: 118px;
-  padding: 15px 15px;
-  border: 1px solid rgba(var(--blue-08-rgb), 0.12);
+  width: 267px;
+  height: 180px;
+  padding: 0;
+  border: 0;
   border-radius: 10px;
-  background: var(--white);
-  color: inherit;
-  text-align: left;
+  background: transparent;
   text-decoration: none;
-  isolation: isolate;
   transform-origin: center;
-  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+  transition: transform 0.28s ease;
 }
 
-.proof-card h3 {
-  margin: 0 0 9px;
-  font-size: 20px;
-  line-height: 1.3;
-  font-weight: 700;
-}
-
-.proof-card p {
-  margin: 20px 0 0;
-  color: rgba(var(--black-rgb), 0.6);
-  font-size: 14px;
-  line-height: 1.3;
-  font-weight: 500;
-  transition:
-    transform 0.28s ease,
-    box-shadow 0.28s ease,
-    border-color 0.28s ease;
+.proof-card > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: inherit;
+  object-fit: cover;
+  overflow: hidden;
 }
 
 .card-link {
@@ -1169,38 +1201,10 @@ a {
   border-radius: inherit;
 }
 
-.proof-icon {
-  position: absolute;
-  top: 13px;
-  right: 12px;
-  width: 42px;
-  height: 42px;
-  margin: 0;
-  border-radius: 8px;
-  background:var(--blue);
-  overflow: hidden;
-  transition: transform 0.28s ease;
-}
-
-.proof-icon img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
 .proof-card:hover {
   z-index: 1;
-  transform: translateY(-14px);
-  border-color: rgba(var(--blue-03-rgb), 0.95);
-  box-shadow:
-    0 0 0 2px rgba(var(--blue-03-rgb), 0.45),
-    0 0 10px rgba(var(--blue-03-rgb), 0.45),
-    0 16px 30px rgba(var(--blue-10-rgb), 0.22);
-}
-
-.proof-card:hover .proof-icon {
-  transform: scale(1.05);
+  transform: translateY(-8px);
+  box-shadow: none;
 }
 
 @keyframes proof-roll {
@@ -1250,19 +1254,64 @@ a {
 }
 
 .intro-letter-inner {
-  display: flex;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: 846px 304px;
+  column-gap: 130px;
+  row-gap: 100px;
+  align-items: start;
+  width: min(1408px, 100%);
 }
 
 .intro-letter {
+  grid-column: 1;
+  grid-row: 2;
   width: 100%;
-  max-width: 1280px;
+  max-width: 846px;
 }
 
-.intro-letter h2 {
-  margin: 0 0 100px;
-  color: var(--blue);
+.intro-title-gradient {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
   font-family: "MaruBuri", serif;
+  font-size: 42px;
+  line-height: 56px;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--blue-10) 0%, var(--blue-07) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.intro-letter-aside {
+  grid-column: 2;
+  grid-row: 2;
+  width: 304px;
+}
+
+.intro-letter-quote {
+  margin: 0;
+  color: var(--gold);
+  font-family: "MaruBuri", serif;
+  font-size: 36px;
+  line-height: 48px;
+  font-weight: 600;
+}
+
+.intro-signature {
+  width: 100%;
+  margin-top: 48px;
+  margin-right: 0;
+  margin-bottom: 0;
+  margin-left: 0;
+}
+
+.intro-signature img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
 }
 
 .intro-letter h3 {
@@ -1286,6 +1335,13 @@ a {
 
 .intro-letter h3 + p {
   margin-top: 0;
+}
+
+@media (min-width: 768px) and (max-width: 1407px) {
+  .intro-letter-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 304px);
+    column-gap: 48px;
+  }
 }
 
 .candidate-page {
@@ -1354,7 +1410,7 @@ a {
   transition: transform 0.32s ease;
 }
 
-.candidate-video-card:hover .candidate-video {
+.candidate-video-card:not(.is-playing):hover .candidate-video {
   transform: scale(1.035);
 }
 
@@ -1367,7 +1423,7 @@ a {
   width: 100%;
   border: 0;
   background: transparent;
-  pointer-events: none;
+  cursor: pointer;
 }
 
 .candidate-video-play::before {
@@ -1455,7 +1511,7 @@ a {
 
 .career-highlights-section {
   padding: 66px 0 104px;
-  background: var(--white);
+  background: var(--gray-01);
 }
 
 .career-timeline {
@@ -1547,8 +1603,9 @@ a {
 }
 
 .career-highlight h4 span,
-.career-highlight p span {
-  background-image: linear-gradient(transparent 0%, rgba(var(--blue-03-rgb), 0.2) 0%);
+.career-highlight p span,
+.leadership-highlight span {
+  background-image: linear-gradient(transparent 0%, #e7ded3 0%);
   background-repeat: no-repeat;
   background-size: 0 100%;
   -webkit-box-decoration-break: clone;
@@ -1561,7 +1618,8 @@ a {
 }
 
 .career-highlight.is-highlighted h4 span,
-.career-highlight.is-highlighted p span {
+.career-highlight.is-highlighted p span,
+.leadership-highlight.is-highlighted span {
   background-size: 100% 100%;
 }
 
@@ -2143,9 +2201,10 @@ a {
   transform: translateY(0);
 }
 
-.proof-card.reveal:hover,
-.proof-card.reveal.is-visible:hover {
-  transform: translateY(-14px);
+@media (min-width: 768px) and (hover: hover) {
+  .pledge-card.reveal.is-visible:hover {
+    transform: translateY(-8px);
+  }
 }
 
 @media (max-width: 767px) {
@@ -2326,8 +2385,9 @@ a {
   }
 
   .hero {
-    height: 60vh;
-    height: 60svh;
+    width: 100%;
+    height: calc(100vh - var(--header-height));
+    height: calc(100svh - var(--header-height));
     margin-top: var(--header-height);
     background-image: url("./assets/images/hero-image-mo.png");
     background-position: center;
@@ -2365,8 +2425,8 @@ a {
   }
 
   .gradient-text {
-    font-size: 28px;
-    line-height: 1.5;
+    font-size: 60px;
+    line-height: 1.25;
   }
 
 
@@ -2383,10 +2443,30 @@ a {
     padding: 100px 0;
   }
 
-  .intro-letter h2 {
-    margin-bottom: 60px;
-    font-size: 28px;
-    line-height: 40px;
+  .intro-letter-inner {
+    grid-template-columns: 1fr;
+    gap: 60px;
+    width: min(100% - 40px, 480px);
+  }
+
+  .intro-title-gradient,
+  .intro-letter,
+  .intro-letter-aside {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .intro-letter {
+    max-width: none;
+  }
+
+  .intro-letter-aside {
+    width: 100%;
+  }
+
+  .intro-title-gradient {
+    font-size: 42px;
+    line-height: 56px;
   }
 
   .intro-letter h3 {
@@ -2485,21 +2565,18 @@ a {
     -webkit-overflow-scrolling: touch;
     padding: 4px 0 10px;
     overscroll-behavior-x: contain;
+    scrollbar-width: none;
   }
 
   .pledge-grid::-webkit-scrollbar {
-    height: 4px;
-  }
-
-  .pledge-grid::-webkit-scrollbar-thumb {
-    border-radius: 999px;
-    background: rgba(var(--blue-03-rgb), 0.55);
+    display: none;
   }
 
   .pledge-card {
     flex: 0 0 100%;
     width: 100%;
-    min-height: 348px;
+    min-height: 0;
+    aspect-ratio: 1 / 1;
     scroll-snap-align: start;
     scroll-snap-stop: always;
   }
@@ -2511,7 +2588,7 @@ a {
 
   .pledge-media {
     height: auto;
-    aspect-ratio: 304 / 150;
+    aspect-ratio: 1 / 1;
   }
 
   .pledge-card h3 {
@@ -2594,28 +2671,9 @@ a {
   }
 
   .proof-card {
-    flex-basis: 260px;
-    width: 260px;
-    min-height: 80px;
-    padding: 16px;
-  }
-
-  .proof-card h3 {
-    padding-right: 16px;
-    font-size: 22px;
-    font-weight: 600;
-  }
-
-  .proof-card p {
-    padding-right: 16px;
-    font-size: 18px;
-  }
-
-  .proof-icon {
-    top: 18px;
-    right: 18px;
-    width: 45px;
-    height: 45px;
+    flex-basis: 267px;
+    width: 267px;
+    height: 180px;
   }
 
   .candidate-hero {

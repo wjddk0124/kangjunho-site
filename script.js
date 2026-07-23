@@ -1,3 +1,38 @@
+const loadOhneuleunFont = () => {
+  const config = {
+    kitId: "ohs0rqt",
+    scriptTimeout: 3000,
+    async: true,
+  };
+  const root = document.documentElement;
+  const timeout = window.setTimeout(() => {
+    root.className = root.className.replace(/\bwf-loading\b/g, "") + " wf-inactive";
+  }, config.scriptTimeout);
+  const kitScript = document.createElement("script");
+  const firstScript = document.getElementsByTagName("script")[0];
+  let loaded = false;
+
+  root.className += " wf-loading";
+  kitScript.src = `https://use.typekit.net/${config.kitId}.js`;
+  kitScript.async = config.async;
+  kitScript.onload = kitScript.onreadystatechange = function () {
+    const readyState = this.readyState;
+    if (loaded || (readyState && readyState !== "complete" && readyState !== "loaded")) {
+      return;
+    }
+    loaded = true;
+    window.clearTimeout(timeout);
+    try {
+      window.Typekit.load(config);
+    } catch (error) {
+      root.className = root.className.replace(/\bwf-loading\b/g, "") + " wf-inactive";
+    }
+  };
+  firstScript.parentNode.insertBefore(kitScript, firstScript);
+};
+
+loadOhneuleunFont();
+
 const pageFolders = new Set([
   "message",
   "candidate",
@@ -32,18 +67,19 @@ const renderCommonLayout = () => {
           <img src="${pathPrefix}assets/images/logo.svg" alt="333 강준호" />
         </a>
         <nav class="desktop-nav" aria-label="주요 메뉴">
+          <a href="${pathPrefix}index.html">HOME</a>
           <a href="${pathPrefix}message/index.html">서울대다운 변화</a>
           <div class="nav-item">
             <button class="nav-trigger" type="button">333 청사진</button>
             <div class="dropdown wide">
-              <a href="${pathPrefix}pledge01/index.html">AI시대, 경험과 성장의 교육 패러다임</a>
-              <a href="${pathPrefix}pledge02/index.html">세상을 바꾸는 도전적 연구 생태계</a>
-              <a href="${pathPrefix}pledge03/index.html">탁월함을 뒷받침하는 처우∙복지</a>
-              <a href="${pathPrefix}pledge04/index.html">자율성 확대 재정전략</a>
-              <a href="${pathPrefix}pledge05/index.html">AX기반 수요자 중심 혁신행정</a>
+              <a href="${pathPrefix}pledge01/index.html">AI 시대, 사람을 키우는 교육</a>
+              <a href="${pathPrefix}pledge02/index.html">긴 호흡의 도전적 연구환경</a>
+              <a href="${pathPrefix}pledge03/index.html">탁월함을 뒷받침하는 처우 복지</a>
+              <a href="${pathPrefix}pledge04/index.html">자율성을 키우는 재정전략</a>
+              <a href="${pathPrefix}pledge05/index.html">수요자 중심의 AX혁신행정</a>
               <a href="${pathPrefix}pledge06/index.html">자율과 협력의 거버넌스</a>
               <a href="${pathPrefix}pledge07/index.html">특성화로 연결된 멀티캠퍼스</a>
-              <a href="${pathPrefix}pledge08/index.html">수월성의 사회 환원</a>
+              <a href="${pathPrefix}pledge08/index.html">사회문제 해결을 선도하는 공공 리더십</a>
               <a href="${pathPrefix}pledge09/index.html">세계와 공명하는 네트워크</a>
             </div>
           </div>
@@ -61,18 +97,19 @@ const renderCommonLayout = () => {
         </button>
       </div>
       <nav class="mobile-nav" aria-label="모바일 메뉴" data-mobile-nav>
+        <a href="${pathPrefix}index.html">HOME</a>
         <a href="${pathPrefix}message/index.html">서울대다운 변화</a>
         <div class="mobile-nav-group">
           <button class="nav-trigger" type="button">333 청사진</button>
           <div class="mobile-subnav">
-            <a href="${pathPrefix}pledge01/index.html">AI시대, 경험과 성장의 교육 패러다임</a>
-            <a href="${pathPrefix}pledge02/index.html">세상을 바꾸는 도전적 연구 생태계</a>
-            <a href="${pathPrefix}pledge03/index.html">탁월함을 뒷받침하는 처우∙복지</a>
-            <a href="${pathPrefix}pledge04/index.html">자율성 확대 재정전략</a>
-            <a href="${pathPrefix}pledge05/index.html">AX기반 수요자 중심 혁신행정</a>
+            <a href="${pathPrefix}pledge01/index.html">AI 시대, 사람을 키우는 교육</a>
+            <a href="${pathPrefix}pledge02/index.html">긴 호흡의 도전적 연구환경</a>
+            <a href="${pathPrefix}pledge03/index.html">탁월함을 뒷받침하는 처우 복지</a>
+            <a href="${pathPrefix}pledge04/index.html">자율성을 키우는 재정전략</a>
+            <a href="${pathPrefix}pledge05/index.html">수요자 중심의 AX혁신행정</a>
             <a href="${pathPrefix}pledge06/index.html">자율과 협력의 거버넌스</a>
             <a href="${pathPrefix}pledge07/index.html">특성화로 연결된 멀티캠퍼스</a>
-            <a href="${pathPrefix}pledge08/index.html">수월성의 사회 환원</a>
+            <a href="${pathPrefix}pledge08/index.html">사회문제 해결을 선도하는 공공 리더십</a>
             <a href="${pathPrefix}pledge09/index.html">세계와 공명하는 네트워크</a>
           </div>
         </div>
@@ -198,6 +235,16 @@ document.querySelectorAll(".pledge-row").forEach((row) => {
 
 const mediaGrid = document.querySelector("[data-media-grid]");
 const mediaToggle = document.querySelector("[data-media-toggle]");
+const mediaActions = mediaToggle?.closest(".media-actions");
+const hasMediaExtras = Boolean(mediaGrid?.querySelector("[data-media-extra]"));
+
+if (mediaToggle) {
+  mediaToggle.hidden = !hasMediaExtras;
+}
+
+if (mediaActions) {
+  mediaActions.hidden = !hasMediaExtras;
+}
 
 mediaToggle?.addEventListener("click", () => {
   if (!mediaGrid) {
@@ -480,7 +527,7 @@ document.querySelectorAll("[data-candidate-video-play]").forEach((button) => {
     const card = button.closest(".candidate-video-card");
     const video = card?.querySelector("[data-candidate-video]");
     const source = video?.querySelector("source");
-    const videoSource = video?.currentSrc || source?.getAttribute("src");
+    const videoSource = video?.currentSrc || video?.getAttribute("src") || source?.getAttribute("src");
 
     if (!video || !videoSource) {
       return;
@@ -638,6 +685,22 @@ lightbox?.addEventListener("click", (event) => {
     closeLightbox();
   }
 });
+
+const mainVideo = document.querySelector("[data-main-video]");
+
+if (mainVideo) {
+  const mainVideoObserver = new IntersectionObserver(
+    ([entry]) => {
+      if (entry.isIntersecting) {
+        mainVideo.play().catch(() => {});
+        mainVideoObserver.unobserve(mainVideo);
+      }
+    },
+    { threshold: 0.45 }
+  );
+
+  mainVideoObserver.observe(mainVideo);
+}
 
 document.addEventListener("keydown", (event) => {
   if (!lightbox?.classList.contains("is-open")) {
