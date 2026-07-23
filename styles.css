@@ -1377,7 +1377,7 @@ a {
 
 .candidate-message-section {
   padding: 100px 0 100px;
-  background: var(--gray-02);
+  background: #EEE8E0;
 }
 
 .candidate-message-section .section-title p,
