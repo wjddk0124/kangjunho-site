@@ -2226,8 +2226,8 @@ a {
   }
 
   .hero-copy .display-3 {
-    font-size: 15px;
-    line-height: 21px;
+    font-size: 30px;
+    line-height: 42px;
   }
 
   .headline-1,
@@ -2445,7 +2445,7 @@ a {
   }
 
   .intro-letter-section {
-    padding: 100px 0;
+    padding: 80px 0 96px;
   }
 
   .intro-letter-inner {
@@ -2475,17 +2475,13 @@ a {
   }
 
   .intro-letter-quote {
-    white-space: nowrap;
     font-size: 28px;
     line-height: 38px;
   }
 
-  .intro-letter-quote br {
-    display: none;
-  }
-
   .intro-signature {
-    width: min(220px, 62%);
+    width: min(190px, 56%);
+    margin-top: 28px;
   }
 
   .intro-letter h3 {

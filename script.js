@@ -540,13 +540,16 @@ document.querySelectorAll("[data-candidate-video-play]").forEach((button) => {
       }
     });
 
+    const playableSource = video.dataset.videoSrc;
+
+    if (playableSource && video.getAttribute("src") !== playableSource) {
+      video.setAttribute("src", playableSource);
+      video.load();
+    }
+
     video.controls = true;
     video.setAttribute("playsinline", "");
     video.setAttribute("webkit-playsinline", "");
-
-    if (video.readyState === 0) {
-      video.load();
-    }
 
     card.classList.add("is-playing");
     video.play().catch(() => {
@@ -557,6 +560,18 @@ document.querySelectorAll("[data-candidate-video-play]").forEach((button) => {
 });
 
 document.querySelectorAll("[data-candidate-video]").forEach((video) => {
+  video.addEventListener(
+    "loadedmetadata",
+    () => {
+      if (video.currentTime < 0.001) {
+        try {
+          video.currentTime = 0.001;
+        } catch (_) {}
+      }
+    },
+    { once: true }
+  );
+
   video.addEventListener("play", () => {
     video.closest(".candidate-video-card")?.classList.add("is-playing");
   });
@@ -723,14 +738,25 @@ lightbox?.addEventListener("click", (event) => {
 const mainVideo = document.querySelector("[data-main-video]");
 
 if (mainVideo) {
+  const playMainVideo = () => {
+    mainVideo.muted = true;
+    mainVideo.defaultMuted = true;
+    mainVideo.setAttribute("muted", "");
+    mainVideo.setAttribute("playsinline", "");
+    mainVideo.setAttribute("webkit-playsinline", "");
+    mainVideo.play().catch(() => {});
+  };
+
+  playMainVideo();
+
   const mainVideoObserver = new IntersectionObserver(
     ([entry]) => {
       if (entry.isIntersecting) {
-        mainVideo.play().catch(() => {});
+        playMainVideo();
         mainVideoObserver.unobserve(mainVideo);
       }
     },
-    { threshold: 0.45 }
+    { threshold: 0.15 }
   );
 
   mainVideoObserver.observe(mainVideo);
