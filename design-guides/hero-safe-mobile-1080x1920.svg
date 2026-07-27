@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <rect width="1080" height="1920" fill="#091c3b"/>
+  <path d="M0 0H1080V1920H0Z M54 96H1026V1824H54Z" fill="#d97932" fill-rule="evenodd" opacity=".42"/>
+  <rect x="54" y="96" width="972" height="1728" fill="#28436d" opacity=".38" stroke="#f3a35c" stroke-width="6" stroke-dasharray="24 16"/>
+  <rect x="72" y="160" width="936" height="1600" rx="18" fill="#5aa878" opacity=".18" stroke="#8ee0a9" stroke-width="8"/>
+  <rect x="72" y="270" width="936" height="620" rx="18" fill="#b5936b" opacity=".18" stroke="#e7ded3" stroke-width="5" stroke-dasharray="18 14"/>
+  <g fill="#fff" font-family="Pretendard, Arial, sans-serif">
+    <text x="72" y="72" font-size="32" font-weight="700">MOBILE HERO · 1080 × 1920 · 9:16</text>
+    <text x="100" y="225" font-size="28" font-weight="700" fill="#8ee0a9">필수 요소 안전영역 936 × 1600</text>
+    <text x="110" y="340" font-size="30" font-weight="700">히어로 텍스트 권장영역</text>
+    <text x="110" y="390" font-size="23" opacity=".9">좌우 여백 72px 이상 유지</text>
+    <text x="110" y="435" font-size="23" opacity=".9">제목은 점선 안에서 자연스럽게 줄바꿈</text>
+    <text x="540" y="1260" font-size="34" text-anchor="middle" opacity=".75">주요 인물·핵심 피사체</text>
+    <text x="540" y="1310" font-size="25" text-anchor="middle" opacity=".7">얼굴·손·로고는 초록 영역 안쪽</text>
+    <text x="540" y="1880" font-size="22" text-anchor="middle" fill="#ffd0a4">주황 영역: 모바일 브라우저 UI로 가려질 수 있음</text>
+  </g>
+</svg>

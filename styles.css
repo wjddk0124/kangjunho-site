@@ -1,4 +1,52 @@
 @font-face {
+  font-family: "Pretendard";
+  src: url("./assets/fonts/Pretendard-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Pretendard";
+  src: url("./assets/fonts/Pretendard-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Pretendard";
+  src: url("./assets/fonts/Pretendard-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Pretendard";
+  src: url("./assets/fonts/Pretendard-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Pretendard";
+  src: url("./assets/fonts/Pretendard-ExtraBold.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Pretendard";
+  src: url("./assets/fonts/Pretendard-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: 'MaruBuri';
   src: url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-ExtraLight.woff2);
   font-weight: 200;
@@ -127,8 +175,31 @@ body {
   margin: 0;
   color: var(--ink);
   background: var(--white);
-  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif;
+  font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif;
   letter-spacing: 0;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+  font-synthesis: none;
+}
+
+/* Keep headings and body copy from leaving very short orphan lines. */
+:where(h1, h2, h3, h4, h5, h6),
+:where(.display-1, .display-2, .display-3, .headline-1, .headline-2, .headline-3, .subhead-1, .subhead-2, .subhead-3) {
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  orphans: 2;
+  widows: 2;
+}
+
+:where(p, li) {
+  text-wrap: pretty;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  orphans: 2;
+  widows: 2;
 }
 
 body.is-lightbox-open {
@@ -437,14 +508,14 @@ a {
 
 .gradient-text {
   display: inline-block;
-  background: linear-gradient(90deg, #b5936b 0%, #ffffff 100%);
+  background: linear-gradient(90deg, #4e463d 0%, #b4a28d 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
   margin-top: 20px;
   font-family: var(--font-ohneuleun);
-  font-size: 60px;
+  font-size: 54px;
   line-height: 1.25;
   font-style: normal;
   font-weight: 500;
@@ -540,8 +611,18 @@ a {
 }
 
 .message-main-statement {
-  color: var(--blue-08);
-  font-family: "MaruBuri", serif;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 0.35em;
+  color: #000000;
+  font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif;
+  font-weight: 700;
+  font-synthesis: none;
+}
+
+.message-main-statement > span {
+  white-space: nowrap;
 }
 
 
@@ -562,10 +643,12 @@ a {
   object-fit: cover;
 }
 
-.main-video-frame video {
+.main-video-frame video,
+.main-video-frame iframe {
   display: block;
   width: 100%;
   height: 100%;
+  border: 0;
   object-fit: cover;
 }
 
@@ -648,7 +731,7 @@ a {
   width: 40px;
   height: 40px;
   border-radius: 999px;
-  background: rgba(var(--black), 0.08);
+  background: rgba(var(--black-rgb), 0.08);
   color: var(--blue-08);
   font-size: 28px;
   line-height: 1;
@@ -723,6 +806,8 @@ a {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transform: scale(1);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .pledge-card span {
@@ -1149,17 +1234,36 @@ a {
   margin-top: 42px;
   margin-left: calc(50% - 50vw);
   padding: 18px 0 34px;
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  scrollbar-width: none;
+  scroll-behavior: auto;
+}
+
+.proof-marquee::-webkit-scrollbar {
+  display: none;
+}
+
+.proof-marquee.is-dragging {
+  cursor: grabbing;
+  user-select: none;
 }
 
 .proof-track {
   display: flex;
   width: max-content;
-  animation: proof-roll 52s linear infinite;
+  animation: proof-auto-roll 70s linear infinite;
+  transform: translate3d(0, 0, 0);
   will-change: transform;
 }
 
 .proof-marquee:hover .proof-track {
+  animation-play-state: running;
+}
+
+.proof-marquee.is-dragging .proof-track {
   animation-play-state: paused;
 }
 
@@ -1190,6 +1294,9 @@ a {
   height: 100%;
   margin: 0;
   border-radius: inherit;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
   object-fit: cover;
   overflow: hidden;
 }
@@ -1217,9 +1324,19 @@ a {
   }
 }
 
+@keyframes proof-auto-roll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-33.333333%, 0, 0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .proof-track {
-    animation: none;
+    animation: proof-auto-roll 70s linear infinite;
   }
 }
 
@@ -1408,6 +1525,15 @@ a {
   height: 100%;
   object-fit: cover;
   transition: transform 0.32s ease;
+}
+
+.candidate-video-embed {
+  border: 0;
+  background: var(--black);
+}
+
+.candidate-video-card:has(.candidate-video-embed):hover .candidate-video {
+  transform: none;
 }
 
 .candidate-video-card:not(.is-playing):hover .candidate-video {
@@ -2203,7 +2329,11 @@ a {
 
 @media (min-width: 768px) and (hover: hover) {
   .pledge-card.reveal.is-visible:hover {
-    transform: translateY(-8px);
+    transform: none;
+  }
+
+  .pledge-card:hover .pledge-media img {
+    transform: scale(1.045);
   }
 }
 
@@ -2981,4 +3111,1151 @@ a {
 
 body > main > section:last-child {
   padding-bottom: 200px;
+}
+
+/* Responsive stability layer */
+img,
+video {
+  max-width: 100%;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+@media (max-width: 1439px) and (min-width: 768px) {
+  :root {
+    --content-padding: 40px;
+  }
+
+  .desktop-nav {
+    gap: 24px;
+    font-size: 16px;
+  }
+
+  .brand img {
+    width: 140px;
+  }
+
+  .hero-copy {
+    max-width: min(560px, 52vw);
+  }
+
+  .candidate-image {
+    width: min(980px, calc(100vw - 80px));
+  }
+
+  .intro-letter-inner {
+    width: min(100% - 80px, 1280px);
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 304px);
+    column-gap: clamp(40px, 6vw, 100px);
+  }
+
+  .media-inner,
+  .career-timeline,
+  .pledge-intro-panel,
+  .pledge-detail-list,
+  .pledge-detail-nav {
+    width: min(100% - 80px, 1280px);
+  }
+
+  .featured-news-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .all-news-item {
+    grid-template-columns: 86px 132px minmax(0, 1fr) 180px;
+    gap: 20px;
+  }
+
+  .all-news-item > span {
+    min-width: 132px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1279px) {
+  .pledge-section > .section-inner {
+    width: min(100% - 80px, 1040px);
+  }
+
+  .pledge-rows {
+    width: 100%;
+    max-width: none;
+    margin-left: 0;
+    padding: 10px 0 0;
+    overflow: visible;
+  }
+
+  .pledge-row {
+    width: 100%;
+    grid-template-columns: minmax(220px, 28%) minmax(0, 1fr);
+  }
+
+  .pledge-row-heading {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  .pledge-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .pledge-card {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  .pledge-card > span {
+    padding-top: 58%;
+  }
+
+  .pledge-card h3 {
+    font-size: clamp(15px, 1.7vw, 18px);
+    line-height: 1.45;
+  }
+
+  .pledge-card p {
+    font-size: clamp(10px, 1.2vw, 13px);
+  }
+
+  .candidate-message-grid {
+    width: min(100% - 80px, 980px);
+  }
+
+  .education-list,
+  .leadership-grid {
+    width: min(100% - 80px, 980px);
+    margin-right: auto;
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --content-padding: 20px;
+  }
+
+  html,
+  body {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  .section-inner,
+  .header-inner,
+  .hero-inner,
+  .media-inner,
+  .career-timeline,
+  .pledge-intro-panel,
+  .pledge-detail-list,
+  .pledge-detail-nav {
+    width: min(100% - 40px, 480px);
+    max-width: 100%;
+    padding-inline: 0;
+  }
+
+  .brand img {
+    width: 128px;
+    max-height: 36px;
+  }
+
+  .mobile-nav {
+    max-width: 100vw;
+  }
+
+  .hero-copy {
+    max-width: 100%;
+  }
+
+  .hero-copy .display-3 {
+    font-size: clamp(30px, 8vw, 38px);
+    line-height: 1.25;
+  }
+
+  .candidate-image,
+  .main-video-frame {
+    width: min(100%, 440px);
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .candidate-message-grid {
+    width: min(100%, 310px);
+  }
+
+  .candidate-video {
+    min-height: 1px;
+  }
+
+  .featured-news-grid,
+  .education-list,
+  .leadership-grid,
+  .execution-track,
+  .pledge-grid {
+    max-width: 100%;
+  }
+
+  .all-news-item {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .all-news-item time,
+  .all-news-item > span,
+  .all-news-item a,
+  .all-news-item p {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .pledge-card h3 {
+    font-size: clamp(20px, 6vw, 24px);
+    line-height: 1.35;
+  }
+
+  .pledge-card p {
+    font-size: clamp(14px, 4.2vw, 16px);
+    line-height: 1.55;
+  }
+
+  .pledge-detail-copy h1,
+  .candidate-hero-copy h1,
+  .media-hero-copy h1,
+  .intro-hero h1 {
+    overflow-wrap: keep-all;
+    word-break: keep-all;
+  }
+}
+
+/* Device-specific typography and hero crop safeguards */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.brand,
+.desktop-nav,
+.mobile-nav,
+.section-title,
+.hero-copy,
+.intro-hero h1,
+.candidate-hero-copy,
+.media-hero-copy,
+.pledge-detail-copy,
+.pledge-card,
+.featured-news-card h3,
+.all-news-item a,
+button,
+a {
+  word-break: keep-all;
+  overflow-wrap: normal;
+}
+
+.hero {
+  min-height: 560px;
+  max-height: 760px;
+  background-position: 50% center;
+}
+
+.intro-hero,
+.media-hero {
+  background-position: 50% center;
+}
+
+.candidate-hero,
+.pledge-detail-hero {
+  background-position: 58% center;
+}
+
+@media (min-width: 1025px) and (max-width: 1439px) {
+  .hero {
+    height: clamp(560px, calc(80svh - var(--header-height)), 700px);
+  }
+
+  .intro-hero,
+  .candidate-hero,
+  .media-hero,
+  .pledge-detail-hero {
+    height: clamp(360px, 31vw, 454px);
+  }
+
+  .intro-hero h1,
+  .media-hero-copy h1,
+  .candidate-hero-copy h1 {
+    font-size: clamp(42px, 4.2vw, 60px);
+    line-height: 1.25;
+  }
+
+  .pledge-detail-copy h1 {
+    font-size: clamp(34px, 3.6vw, 42px);
+    line-height: 1.25;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .hero {
+    min-height: 520px;
+    height: clamp(520px, 72svh, 680px);
+    background-position: 54% center;
+  }
+
+  .intro-hero,
+  .candidate-hero,
+  .media-hero,
+  .pledge-detail-hero {
+    height: clamp(300px, 36vw, 380px);
+  }
+
+  .intro-hero {
+    background-position: 52% center;
+  }
+
+  .candidate-hero {
+    background-position: 62% center;
+  }
+
+  .media-hero {
+    background-position: 55% center;
+  }
+
+  .pledge-detail-hero {
+    background-position: 62% center;
+  }
+
+  .intro-hero h1,
+  .media-hero-copy h1,
+  .candidate-hero-copy h1 {
+    font-size: clamp(38px, 5vw, 52px);
+    line-height: 1.25;
+  }
+
+  .media-hero-copy p,
+  .candidate-hero-copy p,
+  .pledge-detail-copy p {
+    font-size: clamp(18px, 2.4vw, 22px);
+    line-height: 1.45;
+  }
+
+  .pledge-detail-copy h1 {
+    font-size: clamp(32px, 4vw, 40px);
+    line-height: 1.25;
+  }
+}
+
+@media (max-width: 767px) {
+  body {
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .hero {
+    min-height: 520px;
+    height: min(720px, calc(100svh - var(--header-height)));
+    max-height: none;
+    background-position: center top;
+  }
+
+  .intro-hero,
+  .candidate-hero,
+  .media-hero {
+    height: clamp(240px, 54vw, 300px);
+    background-position: center center;
+  }
+
+  .pledge-detail-hero {
+    height: clamp(300px, 75vw, 380px);
+    background-position: center center;
+  }
+
+  .hero-copy .display-3,
+  .intro-hero h1,
+  .candidate-hero-copy h1,
+  .media-hero-copy h1,
+  .pledge-detail-copy h1 {
+    text-wrap: balance;
+  }
+
+  .intro-hero h1,
+  .candidate-hero-copy h1,
+  .media-hero-copy h1 {
+    font-size: clamp(30px, 8.4vw, 38px);
+    line-height: 1.25;
+  }
+
+  .media-hero-copy p,
+  .candidate-hero-copy p {
+    font-size: clamp(14px, 4.2vw, 17px);
+    line-height: 1.5;
+  }
+
+  .pledge-detail-copy h1 {
+    font-size: clamp(28px, 7.8vw, 36px);
+    line-height: 1.25;
+  }
+
+  .pledge-detail-copy p {
+    font-size: clamp(15px, 4.3vw, 17px);
+    line-height: 1.65;
+  }
+}
+
+@media (max-width: 767px) and (orientation: landscape) {
+  .hero {
+    min-height: 420px;
+    height: calc(100svh - var(--header-height));
+    background-position: center center;
+  }
+
+  .intro-hero,
+  .candidate-hero,
+  .media-hero,
+  .pledge-detail-hero {
+    height: 260px;
+  }
+}
+
+/* Pledge overflow controls and mobile stacked layout */
+.pledge-scroll-ui {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .pledge-section.has-horizontal-overflow .pledge-rows {
+    cursor: grab;
+  }
+
+  .pledge-section.has-horizontal-overflow .pledge-rows.is-dragging {
+    cursor: grabbing;
+    user-select: none;
+  }
+
+  .pledge-section.has-horizontal-overflow .pledge-scroll-ui {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    width: min(100% - 128px, 1276px);
+    margin: 28px auto 0;
+  }
+
+  .pledge-scroll-progress {
+    position: relative;
+    flex: 1;
+    height: 3px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(var(--white-rgb), 0.18);
+  }
+
+  .pledge-scroll-progress span {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--bluegray-03);
+    transition: left 0.12s linear, width 0.12s linear;
+  }
+
+  .pledge-scroll-buttons {
+    display: flex;
+    gap: 8px;
+  }
+
+  .pledge-scroll-buttons button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(var(--white-rgb), 0.3);
+    border-radius: 50%;
+    background: rgba(var(--white-rgb), 0.08);
+    color: var(--white);
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    transition: opacity 0.2s ease, background 0.2s ease, transform 0.2s ease;
+  }
+
+  .pledge-scroll-buttons button:hover:not(:disabled) {
+    background: rgba(var(--white-rgb), 0.18);
+    transform: translateY(-2px);
+  }
+
+  .pledge-scroll-buttons button:disabled {
+    opacity: 0.28;
+    cursor: default;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1279px) {
+  .pledge-section > .section-inner {
+    width: 100%;
+  }
+
+  .pledge-section .pledge-rows {
+    width: 100vw;
+    margin-left: 0;
+    padding: 10px 0 0 40px;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .pledge-section .pledge-row {
+    width: 1276px;
+    grid-template-columns: 304px 952px;
+  }
+
+  .pledge-section .pledge-row-heading {
+    width: 304px;
+    height: 304px;
+    aspect-ratio: auto;
+  }
+
+  .pledge-section .pledge-grid {
+    grid-template-columns: repeat(3, 304px);
+    width: 952px;
+  }
+
+  .pledge-section .pledge-card {
+    width: 304px;
+    height: 304px;
+    aspect-ratio: auto;
+  }
+
+  .pledge-section .pledge-card h3 {
+    font-size: 20px;
+  }
+
+  .pledge-section .pledge-card p {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 767px) {
+  .pledge-section .pledge-controls,
+  .pledge-scroll-ui {
+    display: none;
+  }
+
+  .pledge-section .pledge-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    width: 100%;
+    padding: 0;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  .pledge-section .pledge-card {
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: 48 / 13;
+    scroll-snap-align: none;
+  }
+
+  .pledge-section .pledge-media {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 48 / 13;
+  }
+
+  .pledge-section .pledge-media picture,
+  .pledge-section .pledge-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+/* Each pledge row scrolls independently when its cards do not fit. */
+.pledge-row-progress {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .pledge-section.has-row-overflow .pledge-rows {
+    gap: 104px;
+    margin-top: 104px;
+  }
+
+  .pledge-section .pledge-rows {
+    width: 100%;
+    margin-left: 0;
+    padding: 10px 0 0;
+    overflow: visible;
+    cursor: default;
+  }
+
+  .pledge-section .pledge-row {
+    position: relative;
+    grid-template-columns: 304px minmax(0, 952px);
+    column-gap: 20px;
+    row-gap: 14px;
+    width: min(1276px, 100%);
+    margin-inline: auto;
+  }
+
+  .pledge-section .pledge-row-heading {
+    width: 304px;
+    height: 304px;
+    aspect-ratio: auto;
+  }
+
+  .pledge-section .pledge-grid {
+    display: flex;
+    grid-column: 2;
+    gap: 20px;
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .pledge-section .pledge-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pledge-section .pledge-card {
+    flex: 0 0 304px;
+    width: 304px;
+    height: 304px;
+    aspect-ratio: auto;
+  }
+
+  .pledge-row.has-overflow .pledge-grid {
+    cursor: grab;
+  }
+
+  .pledge-row.has-overflow .pledge-grid.is-dragging {
+    cursor: grabbing;
+    user-select: none;
+  }
+
+  .pledge-row.has-overflow .pledge-controls {
+    position: absolute;
+    z-index: 3;
+    top: -52px;
+    right: 0;
+    display: flex;
+    gap: 8px;
+  }
+
+  .pledge-row.has-overflow .pledge-controls button {
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(var(--white-rgb), 0.38);
+    background: rgba(9, 28, 59, 0.72);
+    color: var(--white);
+    box-shadow: 0 6px 18px rgba(var(--black-rgb), 0.2);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+
+  .pledge-row.has-overflow .pledge-controls button:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .pledge-row.has-overflow .pledge-row-progress {
+    position: relative;
+    display: block;
+    grid-column: 2;
+    width: 100%;
+    height: 3px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(var(--white-rgb), 0.18);
+  }
+
+  .pledge-row-progress span {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--bluegray-03);
+    transition: left 0.12s linear, width 0.12s linear;
+  }
+}
+
+@media (max-width: 767px) {
+  .pledge-row-progress {
+    display: none;
+  }
+}
+
+/* Pretendard rendering guard for Windows and hero text */
+.hero,
+.hero-copy,
+.hero-copy .body-2,
+.site-header,
+.desktop-nav,
+.mobile-nav,
+.pledge-card,
+.download-button,
+.execution-card,
+.media-page,
+.candidate-page,
+.pledge-detail-main {
+  font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif;
+  font-synthesis: none;
+}
+
+.hero-copy .display-3,
+.hero-copy .body-2,
+.message-main-statement {
+  letter-spacing: -0.2px;
+}
+
+@supports (font-variation-settings: normal) {
+  body,
+  .hero,
+  .site-header {
+    font-variation-settings: normal;
+  }
+}
+
+/* Portrait tablets: keep the hero hierarchy proportional without device-specific rules. */
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
+  .hero-inner {
+    align-items: center;
+  }
+
+  .hero-copy {
+    width: min(100%, 720px);
+    max-width: none;
+  }
+
+  .hero-copy .display-1 {
+    font-size: clamp(46px, 6.25vw, 54px);
+    line-height: 1.22;
+  }
+
+  .hero-copy .gradient-text {
+    max-width: 100%;
+    margin-top: 16px;
+    font-size: clamp(42px, 5.8vw, 50px);
+    line-height: 1.28;
+  }
+
+  .hero-copy .headline-1 {
+    margin-top: 34px !important;
+    font-size: clamp(26px, 3.4vw, 30px);
+    line-height: 1.42;
+  }
+}
+
+/* Fluid main hero typography shared by mobile, tablet, and desktop. */
+.hero-copy {
+  width: min(100%, 760px);
+  max-width: 760px;
+}
+
+.hero-copy .display-1 {
+  color: #000000;
+  font-size: clamp(48px, 5vw, 72px);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.hero-title-mobile {
+  display: none;
+}
+
+.hero-copy .gradient-text {
+  display: block;
+  max-width: 100%;
+  margin-top: 6px;
+  font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif;
+  background: linear-gradient(90deg, #4e463d 0%, #b4a28d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  font-size: clamp(38px, 3.75vw, 54px);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  font-style: normal;
+  font-weight: 600;
+  font-synthesis: none;
+}
+
+.hero-copy .headline-1 {
+  color: #000000;
+  margin-top: clamp(30px, 4vh, 50px) !important;
+  font-size: clamp(26px, calc(1.4vw + 20px), 36px);
+  line-height: 1.35;
+}
+
+@media (max-height: 650px) and (min-width: 768px) {
+  .hero-copy .display-1 {
+    font-size: clamp(38px, 5.2vw, 52px);
+  }
+
+  .hero-copy .gradient-text {
+    font-size: clamp(32px, 4.5vw, 46px);
+  }
+
+  .hero-copy .headline-1 {
+    margin-top: 26px !important;
+    font-size: clamp(24px, 3vw, 30px);
+  }
+}
+
+/* Main hero art direction
+   - Landscape: keep copy on the left and the portrait on the right.
+   - Portrait: use the dedicated vertical artwork and reserve its upper area for copy. */
+.hero {
+  --hero-art: url("./assets/images/hero-image.png");
+  color: #000000;
+  background: #d5d5d5;
+  height: calc(100vh - var(--header-height));
+  height: calc(100dvh - var(--header-height));
+  aspect-ratio: auto;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Desktop and landscape tablets always fill the viewport below the header. */
+@media (min-width: 768px) and (orientation: landscape) {
+  .hero {
+    height: calc(100vh - var(--header-height)) !important;
+    height: calc(100dvh - var(--header-height)) !important;
+    min-height: calc(100svh - var(--header-height));
+  }
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -24px;
+  z-index: 0;
+  background: var(--hero-art) center / cover no-repeat;
+  filter: blur(18px);
+  transform: scale(1.04);
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--hero-art) center / cover no-repeat;
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 3;
+}
+
+.hero .scroll-cue {
+  z-index: 4;
+  padding: 6px;
+  border-radius: 0;
+  color: #ffffff;
+  background: transparent;
+  box-shadow: none;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.42);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+@media (min-width: 768px) {
+  .hero .scroll-cue {
+    bottom: max(
+      30px,
+      calc(100% - 100dvh + var(--header-height) + 30px)
+    );
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1180px) and (orientation: landscape) {
+  .hero {
+    background-position: center center;
+  }
+
+  .hero-copy {
+    width: min(48vw, 560px);
+  }
+}
+
+/* 4:3 and similarly narrow landscape screens: preserve the portrait on the right. */
+@media (min-width: 768px) and (orientation: landscape) and (max-aspect-ratio: 3 / 2) {
+  .hero {
+    background-position: center center;
+  }
+
+  .hero-copy {
+    width: min(40vw, 520px);
+  }
+
+  .hero-copy .display-1 {
+    font-size: clamp(40px, 4.4vw, 56px);
+  }
+
+  .hero-copy .gradient-text {
+    font-size: clamp(34px, 3.8vw, 48px);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1366px) and (orientation: portrait) {
+  .hero {
+    --hero-art: url("./assets/images/hero-image-tab.png");
+    height: min(calc(100dvh - var(--header-height)), 177.778vw);
+    aspect-ratio: 3 / 4;
+  }
+
+  .hero::before {
+    content: "";
+  }
+
+  .hero-inner {
+    align-items: flex-start;
+    padding-top: clamp(96px, 10svh, 144px);
+  }
+
+  .hero-copy {
+    width: min(58%, 720px);
+    max-width: none;
+  }
+
+  .hero-copy .gradient-text .mo-br {
+    display: block;
+  }
+
+  .hero-copy .display-1 {
+    font-size: clamp(52px, 6.5vw, 64px);
+    line-height: 1.1;
+  }
+
+  .hero-copy .gradient-text {
+    font-size: clamp(30px, 3.8vw, 38px);
+    line-height: 1.16;
+  }
+
+  .hero-copy .headline-1 {
+    margin-top: 24px !important;
+    font-size: clamp(26px, 3.2vw, 30px);
+    line-height: 1.35;
+  }
+}
+
+@media (max-width: 767px) and (orientation: portrait) {
+  .hero {
+    --hero-art: url("./assets/images/hero-image-mo.png");
+    height: calc(100svh - var(--header-height));
+    min-height: calc(100svh - var(--header-height));
+    max-height: calc(100svh - var(--header-height));
+    aspect-ratio: 9 / 16;
+  }
+
+  .hero::before {
+    content: "";
+  }
+
+  .hero-inner {
+    align-items: flex-start;
+    padding-top: clamp(80px, 11svh, 110px);
+  }
+
+  .hero-title-default {
+    display: none;
+  }
+
+  .hero-title-mobile {
+    display: block;
+  }
+
+  .hero-copy .display-1 {
+    font-size: clamp(44px, 12vw, 56px);
+    line-height: 1.08;
+  }
+
+  .hero-copy .gradient-text {
+    font-size: clamp(27px, 7.3vw, 34px);
+    line-height: 1.16;
+  }
+
+  .hero-copy .headline-1 {
+    margin-top: clamp(22px, 4svh, 36px) !important;
+    font-size: clamp(22px, 6.6vw, 30px);
+    line-height: 1.35;
+  }
+}
+
+@media (max-width: 767px) and (max-height: 700px) and (orientation: portrait) {
+  .hero-inner {
+    padding-top: 60px;
+  }
+
+  .hero-copy .display-1 {
+    font-size: clamp(40px, 11vw, 48px);
+  }
+
+  .hero-copy .gradient-text {
+    font-size: clamp(26px, 7vw, 31px);
+  }
+
+  .hero-copy .headline-1 {
+    margin-top: 20px !important;
+    font-size: clamp(21px, 5.8vw, 26px);
+  }
+}
+
+/* Phones in landscape need a compact text hierarchy. */
+@media (max-width: 932px) and (max-height: 500px) and (orientation: landscape) {
+  .hero-inner {
+    align-items: center;
+    padding-top: 0;
+  }
+
+  .hero-copy {
+    width: min(48vw, 420px);
+    max-width: 420px;
+  }
+
+  .hero-title-default {
+    display: none;
+  }
+
+  .hero-title-mobile {
+    display: block;
+  }
+
+  .hero-copy .display-1 {
+    font-size: clamp(30px, 4.8vw, 38px);
+    line-height: 1.08;
+  }
+
+  .hero-copy .gradient-text {
+    margin-top: 4px;
+    font-size: clamp(22px, 3.5vw, 28px);
+    line-height: 1.14;
+  }
+
+  .hero-copy .headline-1 {
+    margin-top: 14px !important;
+    font-size: clamp(18px, 2.8vw, 22px);
+    line-height: 1.3;
+  }
+}
+
+@media (max-height: 700px) and (orientation: landscape) {
+  .hero-inner {
+    align-items: center;
+  }
+
+  .hero-copy {
+    width: min(48vw, 620px);
+  }
+}
+
+/* Subpage hero copy variants */
+.subhero-title-mobile {
+  display: none;
+}
+
+.candidate-hero-copy p,
+.candidate-hero-copy h1 {
+  color: #000000;
+}
+
+@media (max-width: 767px) {
+  .subhero-title-default {
+    display: none;
+  }
+
+  .subhero-title-mobile {
+    display: block;
+  }
+}
+
+@media (max-width: 932px) and (max-height: 500px) and (orientation: landscape) {
+  .subhero-title-default {
+    display: none;
+  }
+
+  .subhero-title-mobile {
+    display: block;
+  }
+}
+
+/* Tablet: give the message copy more room and keep the aside compact. */
+@media (min-width: 768px) and (max-width: 1279px) {
+  .intro-letter-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(150px, 210px);
+    column-gap: clamp(24px, 3.5vw, 44px);
+  }
+
+  .intro-letter-aside {
+    width: 100%;
+  }
+
+  .intro-letter-quote {
+    font-size: clamp(25px, 3vw, 32px);
+    line-height: 1.38;
+  }
+
+  .intro-signature {
+    width: min(160px, 100%);
+    margin-top: 28px;
+  }
+
+  .timeline-item {
+    grid-template-columns: minmax(180px, 210px) minmax(0, 1fr);
+    gap: clamp(28px, 4vw, 52px);
+  }
+}
+
+/* Phone landscape: retain two columns, but favor the main content column. */
+@media (min-width: 568px) and (max-width: 932px) and (max-height: 500px) and (orientation: landscape) {
+  .intro-letter-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(105px, 135px);
+    column-gap: 20px;
+    row-gap: 40px;
+    width: min(100% - 48px, 880px);
+  }
+
+  .intro-title-gradient,
+  .intro-letter {
+    grid-column: 1;
+  }
+
+  .intro-letter-aside {
+    grid-column: 2;
+    grid-row: 2;
+    width: 100%;
+  }
+
+  .intro-letter-quote {
+    font-size: 21px;
+    line-height: 1.4;
+  }
+
+  .intro-signature {
+    width: min(110px, 100%);
+    margin-top: 20px;
+  }
+
+  .timeline-item {
+    grid-template-columns: minmax(150px, 180px) minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .timeline-content {
+    padding-left: 0;
+  }
 }

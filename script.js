@@ -70,7 +70,7 @@ const renderCommonLayout = () => {
           <a href="${pathPrefix}index.html">HOME</a>
           <a href="${pathPrefix}message/index.html">서울대다운 변화</a>
           <div class="nav-item">
-            <button class="nav-trigger" type="button">333 청사진</button>
+            <button class="nav-trigger" type="button">9대 공약</button>
             <div class="dropdown wide">
               <a href="${pathPrefix}pledge01/index.html">AI 시대, 사람을 키우는 교육</a>
               <a href="${pathPrefix}pledge02/index.html">긴 호흡의 도전적 연구환경</a>
@@ -90,7 +90,7 @@ const renderCommonLayout = () => {
               <a href="${pathPrefix}media/index.html">미디어룸</a>
             </div>
           </div>
-          <a href="https://강준호.kr">SNU와 함께</a>
+          <a href="https://강준호.kr">333 약속</a>
         </nav>
         <button class="menu-button" type="button" aria-label="메뉴 열기" aria-expanded="false" data-menu-button>
           <span></span><span></span><span></span>
@@ -100,7 +100,7 @@ const renderCommonLayout = () => {
         <a href="${pathPrefix}index.html">HOME</a>
         <a href="${pathPrefix}message/index.html">서울대다운 변화</a>
         <div class="mobile-nav-group">
-          <button class="nav-trigger" type="button">333 청사진</button>
+          <button class="nav-trigger" type="button">9대 공약</button>
           <div class="mobile-subnav">
             <a href="${pathPrefix}pledge01/index.html">AI 시대, 사람을 키우는 교육</a>
             <a href="${pathPrefix}pledge02/index.html">긴 호흡의 도전적 연구환경</a>
@@ -120,7 +120,7 @@ const renderCommonLayout = () => {
             <a href="${pathPrefix}media/index.html">미디어룸</a>
           </div>
         </div>
-        <a href="https://강준호.kr">SNU와 함께</a>
+        <a href="https://강준호.kr">333 약속</a>
       </nav>
     </header>
   `;
@@ -214,23 +214,75 @@ document.querySelectorAll(".pledge-row").forEach((row) => {
   const carousel = row.querySelector("[data-carousel]");
   const prevButton = row.querySelector("[data-carousel-prev]");
   const nextButton = row.querySelector("[data-carousel-next]");
+  const progressBar = row.querySelector("[data-carousel-progress]");
 
-  if (!carousel || !prevButton || !nextButton) {
-    return;
-  }
+  if (!carousel || !prevButton || !nextButton || !progressBar) return;
+
+  let dragStartX = 0;
+  let dragStartScrollLeft = 0;
+  let dragged = false;
+
+  const updateRowControls = () => {
+    const supportsRowScroll = window.matchMedia("(min-width: 768px)").matches;
+    const maxScroll = Math.max(0, carousel.scrollWidth - carousel.clientWidth);
+    const hasOverflow = supportsRowScroll && maxScroll > 2;
+    const progress = maxScroll > 0 ? carousel.scrollLeft / maxScroll : 0;
+    const visibleRatio = carousel.scrollWidth > 0 ? Math.min(1, carousel.clientWidth / carousel.scrollWidth) : 1;
+
+    row.classList.toggle("has-overflow", hasOverflow);
+    const section = row.closest(".pledge-section");
+    section?.classList.toggle(
+      "has-row-overflow",
+      Boolean(section.querySelector(".pledge-row.has-overflow"))
+    );
+    progressBar.style.width = `${visibleRatio * 100}%`;
+    progressBar.style.left = `${Math.min(1, Math.max(0, progress)) * (1 - visibleRatio) * 100}%`;
+    prevButton.disabled = !hasOverflow || carousel.scrollLeft <= 2;
+    nextButton.disabled = !hasOverflow || carousel.scrollLeft >= maxScroll - 2;
+  };
 
   const scrollByCard = (direction) => {
-    const firstCard = carousel.querySelector(".pledge-card");
-    const distance = firstCard ? firstCard.getBoundingClientRect().width : carousel.clientWidth;
-
-    carousel.scrollBy({
-      left: direction * distance,
-      behavior: "smooth",
-    });
+    carousel.scrollBy({ left: direction * 324, behavior: "smooth" });
   };
 
   prevButton.addEventListener("click", () => scrollByCard(-1));
   nextButton.addEventListener("click", () => scrollByCard(1));
+  carousel.addEventListener("scroll", updateRowControls, { passive: true });
+  window.addEventListener("resize", updateRowControls);
+  window.addEventListener("load", updateRowControls);
+
+  carousel.addEventListener("pointerdown", (event) => {
+    if (!row.classList.contains("has-overflow")) return;
+    dragStartX = event.clientX;
+    dragStartScrollLeft = carousel.scrollLeft;
+    dragged = false;
+    carousel.classList.add("is-dragging");
+    carousel.setPointerCapture(event.pointerId);
+  });
+
+  carousel.addEventListener("pointermove", (event) => {
+    if (!carousel.classList.contains("is-dragging")) return;
+    const distance = event.clientX - dragStartX;
+    dragged = dragged || Math.abs(distance) > 5;
+    carousel.scrollLeft = dragStartScrollLeft - distance;
+  });
+
+  const endDrag = (event) => {
+    if (!carousel.classList.contains("is-dragging")) return;
+    carousel.classList.remove("is-dragging");
+    if (carousel.hasPointerCapture(event.pointerId)) carousel.releasePointerCapture(event.pointerId);
+  };
+
+  carousel.addEventListener("pointerup", endDrag);
+  carousel.addEventListener("pointercancel", endDrag);
+  carousel.addEventListener("click", (event) => {
+    if (!dragged) return;
+    event.preventDefault();
+    event.stopPropagation();
+    dragged = false;
+  }, true);
+
+  updateRowControls();
 });
 
 const mediaGrid = document.querySelector("[data-media-grid]");
